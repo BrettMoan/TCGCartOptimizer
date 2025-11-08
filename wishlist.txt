@@ -6,3 +6,31 @@
 654416,1
 654399,1
 654433,2
+516566,1
+610385,1
+
+550172,4  # Dreepy TWM 128
+550173,4  # Drakloak TWM 129
+550174,3  # Dragapult ex TWM 130
+610390,2  # Duskull PRE 35
+610391,2  # Dusclops PRE 36
+610392,1  # Dusknoir PRE 37
+610359,2  # Budew PRE 4
+560348,1  # Fezandipiti ex SFA 38
+589983,1  # Latias ex SSP 76
+488007,1  # Hawlucha SVI 118
+550139,1  # Munkidori TWM 95
+550185,1  # Bloodmoon Ursaluna ex TWM 141
+654458,4  # Lillie's Determination MEG 119
+497557,4  # Iono PAL 185
+488080,2  # Jacq SVI 175
+654453,2  # Boss's Orders MEG 114
+523852,1  # Professor Turo's Scenario PAR 171
+542659,4  # Buddy-Buddy Poffin TEF 144
+654470,4  # Ultra Ball MEG 131
+523841,3  # Counter Catcher PAR 160
+488087,2  # Nest Ball SVI 181
+560372,2  # Night Stretcher SFA 61
+550197,2  # Jamming Tower TWM 153
+497564,3  # Luminous Energy PAL 191
+542682,1  # Neo Upper Energy TEF 162

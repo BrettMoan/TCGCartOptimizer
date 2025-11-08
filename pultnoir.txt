@@ -1,0 +1,32 @@
+Pokémon: 23
+4 Dreepy TWM 128
+4 Drakloak TWM 129
+3 Dragapult ex TWM 130
+2 Duskull PRE 35
+2 Dusclops PRE 36
+1 Dusknoir PRE 37
+2 Budew PRE 4
+1 Fezandipiti ex SFA 38
+1 Latias ex SSP 239
+1 Hawlucha SVI 118
+1 Munkidori TWM 95
+1 Bloodmoon Ursaluna ex TWM 141
+
+Trainer: 30
+4 Lillie's Determination MEG 119
+4 Iono PAL 185
+2 Jacq SVI 175
+2 Boss's Orders MEG 114
+1 Professor Turo's Scenario PAR 171
+4 Buddy-Buddy Poffin TEF 144
+4 Ultra Ball MEG 131
+3 Counter Catcher PAR 160
+2 Nest Ball SVI 181
+2 Night Stretcher SFA 61
+2 Jamming Tower TWM 153
+
+Energy: 7
+3 Luminous Energy PAL 191
+2 Psychic Energy SVE 21
+1 Fire Energy SVE 18
+1 Neo Upper Energy TEF 162

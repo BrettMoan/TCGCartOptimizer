@@ -281,6 +281,10 @@ def load_wishlist(filepath="wishlist.txt"):
             line = line.strip()
             if line and not line.startswith('#'):
                 try:
+                    # Remove inline comments (anything after #)
+                    if '#' in line:
+                        line = line.split('#')[0].strip()
+
                     # Check if line has comma-separated quantity
                     if ',' in line:
                         parts = line.split(',')

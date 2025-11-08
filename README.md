@@ -14,6 +14,7 @@ When you have a wishlist of 20-50 trading cards, buying from a single seller oft
 
 ## ✨ Features
 
+- **Decklist Import**: Convert standard Pokemon decklists to wishlist format automatically
 - **Smart Pagination**: Fetches more listings for cheap cards (<$0.25) to find better consolidation opportunities
 - **Bulk Market Price Fetching**: 60x faster than naive approach (1 API call vs 60 for 30 cards)
 - **Deal Scoring Algorithm**: `(market_value - actual_cost) × cards_fulfilled` to balance savings and coverage
@@ -21,6 +22,7 @@ When you have a wishlist of 20-50 trading cards, buying from a single seller oft
 - **HTML Report**: Beautiful, interactive report with draggable bookmarklets
 - **Product Names**: See "Mega Kangaskhan ex" instead of card ID 654443
 - **Shipping Optimization**: Accounts for different shipping costs (<$5 vs ≥$5 orders)
+- **Cheapest Equivalent Finder**: Find cheaper printings with identical card text
 
 ## 📸 Example Output
 
@@ -59,12 +61,58 @@ cd TCGCartOptimizer
 589983,4
 ```
 
-**Finding Card IDs**: Visit a card on TCGPlayer.com - the ID is in the URL:
-`https://www.tcgplayer.com/product/654443` → Card ID is `654443`
+**Finding Card IDs**:
+- **Option 1**: Visit a card on TCGPlayer.com - the ID is in the URL:
+  `https://www.tcgplayer.com/product/654443` → Card ID is `654443`
+- **Option 2**: Use the decklist importer (see below)
 
 ### Usage
 
-1. **Fetch card listings and analyze sellers:**
+#### Option A: Import from Decklist (Recommended for Pokemon)
+
+1. **Create a decklist file** in standard Pokemon format:
+```
+# pultnoir.txt
+4 Dreepy TWM 128
+4 Drakloak TWM 129
+3 Dragapult ex TWM 130
+4 Iono PAL 185
+2 Nest Ball SVI 181
+```
+
+2. **Import to wishlist:**
+```bash
+python3 import_decklist.py pultnoir.txt
+```
+
+This outputs card IDs with human-readable comments:
+```
+550172,4  # Dreepy TWM 128
+550173,4  # Drakloak TWM 129
+550174,3  # Dragapult ex TWM 130
+```
+
+3. **Find cheapest equivalent cards** (optional):
+```bash
+python3 import_decklist.py pultnoir.txt --cheapest
+```
+
+This finds cheaper printings with identical card text (e.g., non-full-art versions).
+
+4. **Append to wishlist:**
+```bash
+python3 import_decklist.py pultnoir.txt --append
+```
+
+#### Option B: Manual Wishlist Creation
+
+Follow steps in "Getting Started" above to create `wishlist.txt` manually with card IDs.
+
+### Analyzing and Purchasing
+
+Once you have your wishlist (via import or manual creation):
+
+1. **Fetch card listings:**
 ```bash
 python3 fetch_cards.py
 ```
