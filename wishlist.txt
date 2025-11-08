@@ -1,0 +1,8 @@
+# Format: card_id,quantity
+# If no quantity specified, defaults to 1
+654443,2
+654425,1
+589983,4
+654416,1
+654399,1
+654433,2
