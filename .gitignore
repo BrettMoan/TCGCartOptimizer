@@ -1,6 +1,13 @@
 # TCGCartOptimizer specific
 cache/
 cart_optimizer_results.html
+optimizer_results.html
+
+# User-specific decklists and wishlists
+wishlist.txt
+*.txt
+!requirements.txt
+!LICENSE
 
 # Python
 __pycache__/

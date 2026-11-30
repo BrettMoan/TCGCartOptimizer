@@ -1,4 +1,14 @@
-# TCGPlayer Cart Optimizer
+# TCGPlayer Cart Optimizer (Fork)
+
+> **This is a fork of [ryannow/TCGCartOptimizer](https://github.com/ryannow/TCGCartOptimizer).** Thank you to Ryan for building the original tool — the API integration, caching layer, bookmarklet generation, and deal scoring are all his work. This fork adds an opinionated multi-seller optimizer on top of that foundation.
+
+## Changes in this fork
+
+- **Multi-seller cart optimizer** (`optimize.py`): Finds the cheapest combination of 1-3 sellers that covers the full wishlist, accounting for per-seller shipping costs (including free shipping thresholds). Generates an HTML report with per-seller bookmarklets.
+- **Incremental cache growth**: Instead of clearing and refetching when page counts increase, the fetcher now appends only the missing pages to existing cached data. Early exit when a page returns empty results.
+- **`analyze_sellers.py` tweaks**: Sort by total cost, filter to sellers with all (or nearly all) cards, exclude sellers with $5+ shipping.
+
+---
 
 A Python tool that helps you find the best deals when buying trading cards from TCGPlayer.com by analyzing seller combinations and automatically generating bookmarklets to add items to your cart.
 

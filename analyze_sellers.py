@@ -785,13 +785,15 @@ if __name__ == "__main__":
     sellers, wishlist_dict = analyze_sellers(wishlist)
 
     # Filter to sellers with multiple unique cards
+    total_unique_cards = len(wishlist_dict)
+    min_cards = max(total_unique_cards - 1, 2)
     multi_card_sellers = {
         seller_id: seller_cards
         for seller_id, seller_cards in sellers.items()
-        if len(seller_cards) >= 2
+        if len(seller_cards) >= min_cards
     }
 
-    print(f"\nFound {len(multi_card_sellers)} sellers with 2+ different cards from wishlist")
+    print(f"\nFound {len(multi_card_sellers)} sellers with {min_cards}+ of {total_unique_cards} cards from wishlist")
     print("="*70)
 
     # Print debug bookmarklet
@@ -809,10 +811,18 @@ if __name__ == "__main__":
     for seller_id, seller_cards in multi_card_sellers.items():
         order = calculate_order_cost(seller_cards, market_prices)
         order['seller_cards'] = seller_cards  # Keep reference for bookmarklet generation
+
+        # Exclude sellers with $5+ shipping
+        if order['shipping'] >= 5.0:
+            continue
+
+        # Exclude sellers where the premium over market exceeds shipping cost
+        if order['savings'] < 0 and abs(order['savings']) > order['shipping']:
+            continue
+
         seller_orders.append(order)
 
-    # Sort by deal score (higher is better)
-    seller_orders.sort(key=lambda x: x['deal_score'], reverse=True)
+    seller_orders.sort(key=lambda x: x['total'])
 
     # Display results
     print("\nBest deals (sorted by deal score):\n")

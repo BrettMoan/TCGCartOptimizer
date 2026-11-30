@@ -69,9 +69,9 @@ def determine_pages_to_fetch(market_price):
         return 2  # Default to 2 pages if price unknown
 
     if market_price < 0.25:
-        return 5  # 250 listings for cheap cards
+        return 20  # 1000 listings for cheap cards
     elif market_price < 1.00:
-        return 3  # 150 listings for mid-price cards
+        return 15  # 750 listings for mid-price cards
     else:
         return 2  # 100 listings for expensive cards
 
@@ -160,7 +160,9 @@ def fetch_card_listings_page(card_id, from_index=0, size=50, max_retries=3):
 def fetch_card_listings(card_id, use_cache=True, num_pages=None, market_price=None):
     """
     Fetch listings for a card from TCGPlayer API.
-    Uses cache if available and fresh, otherwise queries the API.
+    Uses cache if available and fresh. If cached data exists but has fewer
+    listings than the current target, fetches only the additional pages
+    and appends them to the cache.
 
     Args:
         card_id: The TCGPlayer card ID
@@ -173,17 +175,50 @@ def fetch_card_listings(card_id, use_cache=True, num_pages=None, market_price=No
     """
     cache_path = get_cache_path(card_id)
 
-    # Try to use cache first
-    if use_cache and is_cache_fresh(cache_path):
-        print(f"[CACHE] Loading card {card_id} from cache")
-        return load_from_cache(cache_path)
-
-    # Determine how many pages to fetch
     if num_pages is None:
         num_pages = determine_pages_to_fetch(market_price)
 
-    # Fetch from API (potentially multiple pages)
-    print(f"[API] Fetching card {card_id} from TCGPlayer API ({num_pages} pages = {num_pages * 50} listings)")
+    target_listings = num_pages * 50
+
+    if use_cache and is_cache_fresh(cache_path):
+        cached_data = load_from_cache(cache_path)
+        cached_listings = cached_data['results'][0]['results']
+        cached_count = len(cached_listings)
+
+        if cached_count >= target_listings:
+            print(f"[CACHE] Loading card {card_id} from cache ({cached_count} listings, target {target_listings})")
+            return cached_data
+
+        # Cache exists but has fewer listings than we now want — fetch the gap
+        start_page = cached_count // 50
+        print(f"[CACHE+API] Card {card_id}: have {cached_count}, want {target_listings}. Fetching pages {start_page + 1}-{num_pages}...")
+
+        all_listings = list(cached_listings)
+        combined_data = cached_data
+
+        for page in range(start_page, num_pages):
+            from_index = page * 50
+            data = fetch_card_listings_page(card_id, from_index=from_index, size=50)
+
+            new_listings = data['results'][0]['results']
+            if not new_listings:
+                print(f"[API] No more listings for card {card_id} at page {page + 1}, stopping")
+                break
+            all_listings.extend(new_listings)
+
+            if page < num_pages - 1:
+                rate_limited_delay()
+
+        combined_data['results'][0]['results'] = all_listings
+        combined_data['results'][0]['listings_fetched'] = len(all_listings)
+
+        save_to_cache(cache_path, combined_data)
+        print(f"[CACHE] Updated card {card_id} cache ({cached_count} -> {len(all_listings)} listings)")
+
+        return combined_data
+
+    # No usable cache — full fetch
+    print(f"[API] Fetching card {card_id} from TCGPlayer API ({num_pages} pages = {target_listings} listings)")
 
     all_listings = []
     combined_data = None
@@ -193,23 +228,22 @@ def fetch_card_listings(card_id, use_cache=True, num_pages=None, market_price=No
         data = fetch_card_listings_page(card_id, from_index=from_index, size=50)
 
         if page == 0:
-            # Use first page as base
             combined_data = data
             all_listings = data['results'][0]['results']
         else:
-            # Append additional listings
-            all_listings.extend(data['results'][0]['results'])
+            new_listings = data['results'][0]['results']
+            if not new_listings:
+                print(f"[API] No more listings for card {card_id} at page {page + 1}, stopping")
+                break
+            all_listings.extend(new_listings)
 
-        # Add delay between pages (except after last page)
         if page < num_pages - 1:
             rate_limited_delay()
 
-    # Update combined data with all listings
     if combined_data:
         combined_data['results'][0]['results'] = all_listings
         combined_data['results'][0]['listings_fetched'] = len(all_listings)
 
-        # Save to cache
         if use_cache:
             save_to_cache(cache_path, combined_data)
             print(f"[CACHE] Saved card {card_id} to cache ({len(all_listings)} listings)")
